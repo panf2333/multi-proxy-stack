@@ -1,0 +1,20 @@
+services:
+  sing-box:
+    image: ghcr.io/sagernet/sing-box:latest
+    container_name: proxy-stack-sing-box
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./config/sing-box.json:/etc/sing-box/config.json:ro
+      - ./certs:/etc/ssl/proxy-stack:ro
+    command: ["run", "-c", "/etc/sing-box/config.json"]
+
+  subscriptions:
+    image: nginx:alpine
+    container_name: proxy-stack-subscriptions
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./subscriptions:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro

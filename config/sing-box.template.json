@@ -1,0 +1,80 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "inbounds": [
+    {
+      "type": "vless",
+      "tag": "reality-in",
+      "listen": "::",
+      "listen_port": 443,
+      "users": [
+        {
+          "uuid": "__UUID__",
+          "flow": "xtls-rprx-vision"
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "reality": {
+          "enabled": true,
+          "handshake": {
+            "server": "www.cloudflare.com",
+            "server_port": 443
+          },
+          "private_key": "__REALITY_PRIVATE_KEY__",
+          "short_id": ["__SHORT_ID__"]
+        }
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-in",
+      "listen": "::",
+      "listen_port": 443,
+      "users": [
+        {
+          "password": "__HY2_PASSWORD__"
+        }
+      ],
+      "masquerade": "https://www.cloudflare.com",
+      "tls": {
+        "enabled": true,
+        "server_name": "__DOMAIN__",
+        "alpn": ["h3"],
+        "certificate_path": "/etc/ssl/proxy-stack/fullchain.pem",
+        "key_path": "/etc/ssl/proxy-stack/privkey.pem"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "trojan-in",
+      "listen": "::",
+      "listen_port": 8443,
+      "users": [
+        {
+          "password": "__TROJAN_PASSWORD__"
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "__DOMAIN__",
+        "alpn": ["h2", "http/1.1"],
+        "certificate_path": "/etc/ssl/proxy-stack/fullchain.pem",
+        "key_path": "/etc/ssl/proxy-stack/privkey.pem"
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ]
+}

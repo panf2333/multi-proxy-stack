@@ -1,0 +1,6 @@
+stack.env
+certs/
+subscriptions/clash.yaml
+subscriptions/v2rayng.txt
+config/sing-box.json
+.DS_Store

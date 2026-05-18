@@ -1,0 +1,9 @@
+[Unit]
+Description=Renew proxy stack TLS certificate
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/multi-proxy-stack
+ExecStart=/opt/multi-proxy-stack/scripts/renew-cert.sh
